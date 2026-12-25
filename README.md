@@ -4,7 +4,7 @@ A small battery monitor that shows what your rooftop solar panels make: the powe
 
 ![Solar monitor with its snap-out battery pack, a clamp and the meter's light sensor](docs/images/solar_monitor.png)
 
-*The housing is 83 × 90 × 24 mm. The blue clamp is a bought part.*
+*The housing is 84 × 90 × 24 mm. The blue clamp is a bought part.*
 
 > [!CAUTION]
 > **Mains voltage and solar panels can kill.** The panels' DC wires stay live in daylight, even with every switch off. This monitor never goes near them. A clamp goes inside the AC distribution box, so have a licensed electrician fit it. Read [Safety](#safety) first. The light sensor needs none of this and is useful by itself.
@@ -101,7 +101,7 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Perforated board, 34 × 28 mm | 1 | 40 est. |
 | Screws M2.5 × 8: 4 countersunk in **nylon** for the lid, 5 pan head | 9 | 60 est. |
 | Foam tape, black double-sided tape, wire, heat-shrink, 2 cable ties | | 30 est. |
-| PETG filament | 79 g | 80 est. |
+| PETG filament | 80 g | 80 est. |
 | **Together** | | **2,245** |
 
 **A: for the light sensor, add**
@@ -143,6 +143,8 @@ Print in PETG or ASA, with 0.2 mm layers and 4 walls. The files lie the right wa
 | [`cable_bar.stl`](hardware/stl/cable_bar.stl) | Clamps the cables | 100% |
 | [`cable_hole_plug.stl`](hardware/stl/cable_hole_plug.stl) | Closes a cable hole that you do not use. Print one for each: 3 with the light sensor alone, 3 with one clamp alone, 2 with both | 100% |
 | [`meter_head.stl`](hardware/stl/meter_head.stl), [`meter_cap.stl`](hardware/stl/meter_cap.stl) | Holds the light sensor on the meter. Print these in **black**. Not needed for clamps alone | 100% |
+
+**Printed before 25 December 2026, 23:00 India time?** Print the pack shell, the pack cover and the case again. The first shell had no holes for the cover's screws, and the latch was weaker.
 
 STEP files for other CAD programs are in [`hardware/step`](hardware/step), and the design's source is in [`hardware/source`](hardware/source).
 
@@ -289,6 +291,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 - **Heat.** Do not mount it in direct sun or above the inverter. The cell must not be charged above 45 °C.
 - **Battery.** Do not use a swollen, dented or unprotected cell. Charge the pack where you can see it, on a hard surface, at room temperature, with its slots open. Its contacts are live, so do not carry it loose with keys or coins. If it bulges or its cover no longer sits flat, stop using it.
 - **USB-C to USB-C cables** do not work with some of these charger boards. A USB-A to USB-C cable does. For both, choose a board with two 5.1 kΩ resistors at its socket.
+- **Do not carry or hang the monitor by its pack.** The latch is worked out for a pull of up to 20 N (2 kg), at 40 °C, on our shared housing, which has the same latch. Nobody has pulled on a printed one yet.
 - **Printed plastic burns.** PETG and ASA are not flame-retardant, which is one more reason to keep the monitor out of the distribution box.
 - **Privacy.** Reports to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
