@@ -152,10 +152,13 @@ Also as [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Solar monitor wiring diagram with every part named](docs/images/solar_monitor_wiring.png)
 
+> [!IMPORTANT]
+> **Cut the XIAO's D0 pin before you join the two boards.** The radio board has a 10 kΩ resistor from D0 to 3V3, and a small button from D0 to GND ([Seeed's schematic](https://files.seeedstudio.com/products/113010003/Wio-SX1262%20for%20XIAO%20V1.0.pdf)). With the pin in place, a flash has to be about 20 times brighter to be seen, and most will be missed. [Assembly](#assembly-and-mounting) step 2 says how.
+
 | From | To | Needed for |
 |---|---|---|
 | Battery pack + and − | XIAO BAT+ and BAT− pads | always |
-| XIAO D0 | 3V3, through 220 kΩ, and GND, through 47 nF | always |
+| XIAO D0, soldered on the XIAO itself with its pin cut | 3V3, through 220 kΩ, and GND, through 47 nF | always |
 | Light sensor, collector | XIAO D0 | A |
 | Light sensor, emitter | GND | A |
 | XIAO 3V3, GND | ADS1115 VDD, GND | B |
@@ -189,17 +192,20 @@ The receiver must run a program of 25 December 2026 or later. An older one shows
 **On the table**
 
 1. **Pack.** Solder the cell to the charger board's B+ and B−, one wire at a time, and OUT+ and OUT− to the flat half of the contacts. Fix the cell in the shell with one strip of thin foam tape, so that it has room to swell a little with age. The charger board's socket goes in its opening.
-2. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
-3. **Board.** Solder the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
-4. **Light sensor.** Put the TEPT5700 into the black head from behind until its collar stops. Solder the cable, cover each leg with heat-shrink, and put a tight cable tie on the cable inside the head. Close it with the cap and a drop of glue.
-5. **Cables.** Lead the clamps' cables through holes 1, 2 and 3 and the light sensor's through M. Push a plug into each hole that is left, from outside, until its collar is behind the block. Screw the bar down until the cables cannot be pulled. Cables much thinner than 4 mm need a turn of tape there.
-6. **Try everything on the table,** with a torch flashing at the light sensor and the clamps on nothing. Leave the lid off for step 8.
+2. **D0 pin.** Do this before the XIAO and the radio board are joined. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead. Solder the D0 wire to D0 on the XIAO. **Check it** once the boards are joined, with no battery, no USB and the wire's other end free: a meter must not show about 10 kΩ between D0 and 3V3. If it does, the pin still touches the radio board.
+3. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads, also before the boards are joined. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
+4. **Board.** Solder the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
+5. **Light sensor.** Put the TEPT5700 into the black head from behind until its collar stops. Solder the cable, cover each leg with heat-shrink, and put a tight cable tie on the cable inside the head. Close it with the cap and a drop of glue.
+6. **Cables.** Lead the clamps' cables through holes 1, 2 and 3 and the light sensor's through M. Push a plug into each hole that is left, from outside, until its collar is behind the block. Screw the bar down until the cables cannot be pulled. Cables much thinner than 4 mm need a turn of tape there.
+7. **Try everything on the table,** with a torch flashing at the light sensor and the clamps on nothing. Leave the lid off for step 9.
 
 **On the wall**
 
-7. **The monitor goes beside the meter or the distribution box,** never inside it. The case is not rainproof. Use strong double-sided tape, or two flat screws of up to 4 mm behind the pack. Wires often run in the wall just there, so let the electrician choose the place before anybody drills. If the box is outdoors, put the monitor in a bought plastic enclosure rated IP65, not a metal one, which would block the radio.
-8. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. Keep direct sun off it. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Do this while the sun is shining, or nothing flashes. Then close the lid with the four **nylon** screws. It stays closed from here on.
-9. **Clamp: the electrician's job.** Read [Safety](#safety). It closes around **one** insulated wire, the live wire between the inverter and the first place where anything else is connected. Around both live and neutral it reads nothing. For three phases, clamps 1, 2 and 3 go on L1, L2 and L3. Each must click shut fully.
+8. **The monitor goes beside the meter or the distribution box,** never inside it. The case is not rainproof. Use strong double-sided tape, or two flat screws of up to 4 mm behind the pack. Wires often run in the wall just there, so let the electrician choose the place before anybody drills. If the box is outdoors, put the monitor in a bought plastic enclosure rated IP65, not a metal one, which would block the radio.
+9. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. Keep direct sun off it. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Do this while the sun is shining, or nothing flashes. **Count both for one minute** in that time: the meter's flashes and the green light's. The two numbers must be the same. If the green light misses some or stays dark, move the head, then check the D0 pin again as in step 2. Then close the lid with the four **nylon** screws. It stays closed from here on.
+
+    **Check a whole day too.** Write down the meter's kWh and `energy_kwh` when a report arrives in the morning, and both again in the evening. Both should have grown by the same amount, within about 1%.
+10. **Clamp: the electrician's job.** Read [Safety](#safety). It closes around **one** insulated wire, the live wire between the inverter and the first place where anything else is connected. Around both live and neutral it reads nothing. For three phases, clamps 1, 2 and 3 go on L1, L2 and L3. Each must click shut fully.
 
 ## Setting it up
 
@@ -242,7 +248,7 @@ It is called a power factor, but takes up all of the clamp's steady error.
 
 The pack **cannot be charged in the case**. The case covers its socket on purpose, so that a charger is never joined to electronics whose wires go into a distribution box.
 
-The monitor should draw about 2.3 mAh a day with the home receiver. That is worked out from the parts' datasheets and typical figures for our [power monitor](https://github.com/boodskap/power-monitor), which has the same electronics, and not measured. With what the cell loses by itself, a 1800 mAh pack should last **about a year**. Over LoRaWAN, at a long distance, it is less.
+The monitor should draw about 2.3 mAh a day with the home receiver. That is worked out from the parts' datasheets and typical figures for our [power monitor](https://github.com/boodskap/power-monitor), which has the same electronics, and not measured. It assumes that the D0 pin is cut. With what the cell loses by itself, a 1800 mAh pack should last **about a year**. Over LoRaWAN, at a long distance, it is less.
 
 | What | mAh a day, estimated |
 |---|---|

@@ -1,5 +1,6 @@
 // Counts the flashes of the solar generation meter's LED. A phototransistor pulls D0 down when it is
 // lit. The chip's low-power comparator watches D0 while everything else sleeps.
+// The pull-up is 220 k, so the XIAO's D0 pin must be cut off from the radio board, which has 10 k there.
 #pragma once
 #include <Arduino.h>
 
