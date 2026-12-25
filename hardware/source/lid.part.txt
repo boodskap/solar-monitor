@@ -1,0 +1,33 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // A sun, so that it is not taken for the house's own power monitor
+  sketch sun_plan on plate.top {
+    disc = circle(d: 11 mm, center: [16 mm, 43.6 mm + room / 2])
+    ray = slot(from: [0, 8.2 mm], to: [0, 11.6 mm], width: 1.8 mm)
+    rays = move(spin(ray, count: 8), by: [16 mm, 43.6 mm + room / 2])
+  }
+  sun = cut(sun_plan, depth: 0.6 mm)
+  // Which cable is which: the clamps of phases 1 to 3, and M for the solar meter's light sensor
+  sketch names_plan on plate.top {
+    one = text("1", height: 4 mm, font: bold, at: [-19 mm, 34 mm + room], align: center)
+    two = text("2", height: 4 mm, font: bold, at: [-13 mm, 34 mm + room], align: center)
+    three = text("3", height: 4 mm, font: bold, at: [-7 mm, 34 mm + room], align: center)
+    meter = text("M", height: 4 mm, font: bold, at: [-1 mm, 34 mm + room], align: center)
+  }
+  names = cut(names_plan, depth: 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+}

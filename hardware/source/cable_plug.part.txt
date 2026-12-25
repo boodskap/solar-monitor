@@ -1,0 +1,23 @@
+partdown 3
+part "Cable hole plug" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+
+  // Closes a cable hole that is not used, so that insects and dust stay out.
+  // Its thin neck lies in the cable's groove under the bar, and the collar behind it keeps it there.
+  let block = 6.8 mm
+  sketch head_plan on xy { head = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.4 mm)
+  sketch neck_plan on xy { neck = circle(d: 3 mm) }
+  neck = extrude(neck_plan, 2 mm + block + 1.6 mm, down: true)
+  sketch wall_plan on xy { fill = circle(d: case.cable_d - 0.1 mm) }
+  wall_fill = extrude(wall_plan, 1.9 mm, down: true)
+  sketch collar_plan on xy(0 mm - 2 mm - block - 0.2 mm) { collar = circle(d: case.cable_d - 0.1 mm) }
+  collar = extrude(collar_plan, 1.4 mm, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(head.top, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Light sensor cap" {
+  use head = part("meter_head.part")
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+
+  // Lid that keeps the room's light out
+  sketch plan on xy { outline = circle(d: head.d) }
+  lid = extrude(plan, 2 mm)
+  // Ring that centers it. A drop of glue holds it.
+  sketch ring_plan on lid.top {
+    outline = circle(d: head.d - 6.5 mm) - circle(d: head.d - 9.5 mm) - rect(head.d / 2, head.cable_d + 1 mm, center: [head.d / 2 - 2 mm, 0])
+  }
+  lip = extrude(ring_plan, 0.8 mm)
+  frame seat = place(lid.top, at: [0, 0])
+  frame print_bed = place(lid.bottom, at: [0, 0])
+}

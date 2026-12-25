@@ -1,0 +1,22 @@
+partdown 3
+part "Clamp board" {
+  bought
+  designation "Perforated board 34 × 28 mm with ADS1115 and four 2-way 3.5 mm screw terminals, soldered by hand"
+  mass 14 g
+  color "#2f7d4f"
+  // rough: usual sizes of these parts, simplified
+  sketch plan on xy { outline = rect(34 mm, 28 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch terminals_plan on board.top { block = rect(28.6 mm, 7.2 mm, center: [0, 9.8 mm]) }
+  terminals = extrude(terminals_plan, 8.6 mm)
+  sketch entries_plan on terminals.back { entries = repeat(rect(2.4 mm, 2.8 mm), at: row(from: [-12.25 mm, 4 mm], to: [12.25 mm, 4 mm], count: 8)) }
+  entries = cut(entries_plan, depth: 4 mm)
+  screws = hole(terminals.top, at: row(from: [-12.25 mm, 9.8 mm], to: [12.25 mm, 9.8 mm], count: 8), d: 2.4 mm, depth: 2 mm)
+  sketch ads_plan on xy(4.1 mm) { ads = rect(28 mm, 18 mm, center: [-2.5 mm, -4.5 mm]) }
+  converter = extrude(ads_plan, 1.6 mm)
+  sketch legs_plan on board.top { legs = rect(25.4 mm, 2.4 mm, center: [-2.5 mm, -11.6 mm]) }
+  legs = extrude(legs_plan, 2.6 mm)
+  sketch chip_plan on converter.top { chip = rect(3 mm, 3 mm, center: [-2.5 mm, -3 mm]) }
+  chip = extrude(chip_plan, 1.1 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}

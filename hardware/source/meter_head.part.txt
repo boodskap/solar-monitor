@@ -1,0 +1,30 @@
+partdown 3
+part "Meter light sensor" {
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  param d = 24 mm in 20..32 mm "Diameter"
+  param eye_d = 5.3 mm in 5..6.5 mm "Hole for the 5 mm light sensor"
+  param eye_depth = 8 mm in 6..10 mm "Depth of that hole"
+  param room = 5 mm in 4..8 mm "Room for the legs and the cable"
+  param cable_d = 4.2 mm in 2.5..4.6 mm "Cable slot"
+
+  // Flat face that is taped to the meter's window
+  sketch plan on xy { outline = circle(d: d) }
+  body = extrude(plan, eye_depth + room)
+  // Room for the soldered legs, covered with heat-shrink
+  sketch room_plan on body.top { room = circle(d: d - 6 mm) }
+  cavity = cut(room_plan, depth: room)
+  // The light sensor slides in from behind until its collar stops it
+  eye = hole(cavity.floor, at: [0, 0], d: eye_d)
+  // Way out for the cable. A tight cable tie inside keeps it from being pulled out.
+  sketch exit_plan on body.top { exit = rect(d / 2, cable_d, center: [d / 2 - 1 mm, 0]) }
+  exit = cut(exit_plan, depth: cable_d)
+  // Four marks to center it on the meter's light
+  sketch marks_plan on body.top { marks = repeat(circle(d: 1.6 mm), at: ring(center: [0, 0], d: d, count: 4, start: 45 deg)) }
+  marks = cut(marks_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rear = place(body.top, at: [0, 0])
+  frame print_bed = place(body.bottom, at: [0, 8 mm])
+}
