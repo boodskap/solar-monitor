@@ -25,7 +25,7 @@ It has no solar panel of its own, although it is about solar. Meters and distrib
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Where it goes](#where-it-goes) · [Safety](#safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Where it goes](#where-it-goes) · [Safety](#safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -100,9 +100,10 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Resistor 220 kΩ and capacitor 47 nF. Fit these even without a light sensor | 2 | 10 est. |
 | Perforated board, 34 × 28 mm | 1 | 40 est. |
 | Screws M2.5 × 8: 4 countersunk in **nylon** for the lid, 5 pan head | 9 | 60 est. |
+| Wall screws, with plugs: 2 pan head of 4 mm, and 2 countersunk of 3.5 mm | 4 | 30 est. |
 | Foam tape, black double-sided tape, wire, heat-shrink, 2 cable ties | | 30 est. |
 | PETG filament | 80 g | 80 est. |
-| **Together** | | **2,245** |
+| **Together** | | **2,275** |
 
 **A: for the light sensor, add**
 
@@ -124,10 +125,10 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Kit | About ₹ |
 |---|---|
 | **A: light sensor** | **2,400** |
-| **B: one clamp**, single phase | **2,750** |
-| **B: three clamps**, three phases | **3,400** |
+| **B: one clamp**, single phase | **2,780** |
+| **B: three clamps**, three phases | **3,430** |
 
-An electrician's visit for the clamps is extra.
+An electrician's visit for the clamps is extra. The perforated board, the terminals, the resistors, the capacitors and the ADS1115 board above are for wiring by hand. With the [circuit board](#circuit-board), its own [parts list](hardware/pcb/fabrication/solar_monitor_parts_list.csv) takes their place, with four M2 × 5 mm screws and a ready-made JST PH 2-pin lead for the battery.
 
 **Measure the contacts and the charger board before you print.** The shops do not state their sizes. If yours differ, change `contact_l` and `contact_w` in the case, or `board_l` in the pack shell in [`hardware/source`](hardware/source), or edit the [STEP files](hardware/step).
 
@@ -144,7 +145,7 @@ Print in PETG or ASA, with 0.2 mm layers and 4 walls. The files lie the right wa
 | [`cable_hole_plug.stl`](hardware/stl/cable_hole_plug.stl) | Closes a cable hole that you do not use. Print one for each: 3 with the light sensor alone, 3 with one clamp alone, 2 with both | 100% |
 | [`meter_head.stl`](hardware/stl/meter_head.stl), [`meter_cap.stl`](hardware/stl/meter_cap.stl) | Holds the light sensor on the meter. Print these in **black**. Not needed for clamps alone | 100% |
 
-**Printed before 25 December 2026, 23:00 India time?** Print the pack shell, the pack cover and the case again. The first shell had no holes for the cover's screws, and the latch was weaker.
+**Printed before 25 December 2026, 23:00 India time?** Print the pack shell, the pack cover and the case again, all three together. The older ones had screw holes that were missing or too short, a weaker latch and only two wall screws. The new case also has posts for the circuit board.
 
 STEP files for other CAD programs are in [`hardware/step`](hardware/step), and the design's source is in [`hardware/source`](hardware/source).
 
@@ -174,6 +175,45 @@ Cut the 3.5 mm plug off a clamp's lead, so that no metal can be touched outside 
 
 Use shielded two-core cable for the light sensor, up to about 2 m, with the shield to GND at the monitor. The radio uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files, in [`hardware/pcb`](hardware/pcb)**
+
+| File | What it is |
+|---|---|
+| [`solar_monitor_gerbers.zip`](hardware/pcb/fabrication/solar_monitor_gerbers.zip) | What a board maker needs to make the bare board |
+| [`solar_monitor_parts_list.csv`](hardware/pcb/fabrication/solar_monitor_parts_list.csv), [`solar_monitor_placement.csv`](hardware/pcb/fabrication/solar_monitor_placement.csv) | For the maker to fit the small parts. The shop's part numbers are left empty: choose and check them |
+| [Schematic](hardware/pcb/fabrication/solar_monitor_schematic.pdf), [assembly drawing](hardware/pcb/fabrication/solar_monitor_assembly_drawing.pdf) | To read and to solder by |
+| `solar_monitor.kicad_pro` | The KiCad 9 project, to change the board |
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish, 64.8 × 35.7 mm. Let the board maker fit **U3**, the ADS1115: its legs are only 0.5 mm apart. The other small parts can be soldered by hand.
+
+**Light sensor alone?** Leave out U3, J2, C3, C4 and R3 to R11. **Clamps alone?** Leave J3 empty, but keep R2 and C5.
+
+| Plug | What goes there |
+|---|---|
+| **BATTERY** (J1) | The lead from the case's contacts. Check + and − with a meter against the marks on the board, because ready-made leads come both ways round |
+| **LIGHT** (J3) | The light sensor: collector to **C**, emitter and the cable's shield to **E** |
+| **CLAMPS** (J2) | Two screws for each clamp, beside the numbers 1, 2 and 3. Clamps with a 1 V output only, and only on the AC side |
+
+**Putting it together**
+
+1. Solder the small parts, or have the board maker do it, then the battery socket and the terminals.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short. **The D0 pin is not cut here:** on this board it does not reach the radio board.
+3. Solder two 1 × 7 pin rows for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery goes anywhere near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only at first, without the battery, and [load the program](#loading-the-firmware).
+6. Put the case on the wall with its four screws first, because the board partly covers two of them. Cut the solder points under the terminals to 2.5 mm or less. Screw the board onto its four posts with **M2 × 5 mm** screws, no longer. Then disconnect USB and plug in the battery lead.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, on the table, before any clamp is on a mains wire. **Fit the antenna before you power the radio.**
@@ -194,16 +234,16 @@ The receiver must run a program of 25 December 2026 or later. An older one shows
 **On the table**
 
 1. **Pack.** Solder the cell to the charger board's B+ and B−, one wire at a time, and OUT+ and OUT− to the flat half of the contacts. Fix the cell in the shell with one strip of thin foam tape, so that it has room to swell a little with age. The charger board's socket goes in its opening.
-2. **D0 pin.** Do this before the XIAO and the radio board are joined. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead. Solder the D0 wire to D0 on the XIAO. **Check it** once the boards are joined, with no battery, no USB and the wire's other end free: a meter must not show about 10 kΩ between D0 and 3V3. If it does, the pin still touches the radio board.
-3. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads, also before the boards are joined. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
-4. **Board.** Solder the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
+2. **D0 pin.** Only when you wire by hand. Do this before the XIAO and the radio board are joined. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead. Solder the D0 wire to D0 on the XIAO. **Check it** once the boards are joined, with no battery, no USB and the wire's other end free: a meter must not show about 10 kΩ between D0 and 3V3. If it does, the pin still touches the radio board.
+3. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads, also before the boards are joined. With the circuit board, solder it to the battery lead instead. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
+4. **Board.** Solder the small parts to the perforated board, following the [wiring](#wiring). Tape it onto the posts and rests in the case with the terminals toward the cable holes, and tape the radio stack beside it. Take care that neither covers the two wall screw holes at the ends. A [circuit board](#circuit-board) goes on the four posts instead. The antenna lies flat along the wall, away from the cables.
 5. **Light sensor.** Put the TEPT5700 into the black head from behind until its collar stops. Solder the cable, cover each leg with heat-shrink, and put a tight cable tie on the cable inside the head. Close it with the cap and a drop of glue.
 6. **Cables.** Lead the clamps' cables through holes 1, 2 and 3 and the light sensor's through M. Push a plug into each hole that is left, from outside, until its collar is behind the block. Screw the bar down until the cables cannot be pulled. Cables much thinner than 4 mm need a turn of tape there.
 7. **Try everything on the table,** with a torch flashing at the light sensor and the clamps on nothing. Leave the lid off for step 9.
 
 **On the wall**
 
-8. **The monitor goes beside the meter or the distribution box,** never inside it. The case is not rainproof. Use strong double-sided tape, or two flat screws of up to 4 mm behind the pack. Wires often run in the wall just there, so let the electrician choose the place before anybody drills. If the box is outdoors, put the monitor in a bought plastic enclosure rated IP65, not a metal one, which would block the radio.
+8. **The monitor goes beside the meter or the distribution box,** never inside it. The case is not rainproof. Use **four screws**: two of 4 mm with a pan head behind the pack, and two countersunk ones of 3.5 mm at the ends of the electronics bay. With the [circuit board](#circuit-board), put the end ones in before it, because it covers part of their heads. In a simulation, two screws alone were too weak for a pull at the lid. With four, the case held about 8 times a 20 N pull at 40 °C. That is an estimate, not a test. Wires often run in the wall just there, so let the electrician choose the place before anybody drills. If the box is outdoors, put the monitor in a bought plastic enclosure rated IP65, not a metal one, which would block the radio.
 9. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. Keep direct sun off it. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Do this while the sun is shining, or nothing flashes. **Count both for one minute** in that time: the meter's flashes and the green light's. The two numbers must be the same. If the green light misses some or stays dark, move the head, then check the D0 pin again as in step 2. Then close the lid with the four **nylon** screws. It stays closed from here on.
 
     **Check a whole day too.** Write down the meter's kWh and `energy_kwh` when a report arrives in the morning, and both again in the evening. Both should have grown by the same amount, within about 1%.
@@ -310,7 +350,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 - Measure the voltage too, with an isolated and certified metering part, so that the power is real power and its direction is known. That also opens the way to inverters with batteries.
 - Read the inverter's own numbers over its RS485 port (Modbus), where it has one.
 - Send the time from the receiver, so that a day is a calendar day.
-- One circuit board in place of the modules, and a moulded, flame-retardant, rainproof case.
+- One circuit board with its own certified radio module, in place of the [carrier board](#circuit-board) with bought radio boards. A moulded, flame-retardant, rainproof case.
 - Clamps with double-insulated leads that are rated for the voltage in the box.
 
 **Standards and approvals to look at.** This is a starting list, not legal advice. Ask a test laboratory which apply.
@@ -328,6 +368,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 | [`firmware/solar_monitor`](firmware/solar_monitor) | The program. `solar_monitor.ino`, `clamps.h`, `meter_light.h` and `power_math.h` are about solar power. `sensor_node.h` and `sensor_link.h` are shared with our other sensors and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D design |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, and `board.py`, which our shared tool turns into the project |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

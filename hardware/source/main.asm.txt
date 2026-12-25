@@ -23,7 +23,7 @@ assembly "Rooftop solar monitor" {
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
-  frame radio_at = place(origin: [20 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [20 mm, 57.8 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
   joint board_in = fixed(case.board_seat, clamp_board.foot)
   // The bar rests on the cables, a hair above the block

@@ -1,0 +1,68 @@
+{
+ "title": "Pull on the lid",
+ "format": "5.159",
+ "target": 2,
+ "body": "case",
+ "inputs": [
+  "case.room == 45 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d4e61sy2166136261;axis=z;parts=01mtp,1,0 106di,1,1 3iv3f,1,1 4w1e5,1,1 a5uiv,1,1 bpv4o,1,1 gwx9k,1,0 i603r,1,1 ia7ze,2,2 nk2mj,1,1 rvjac,1,1 wfry8,1,0;106di:contact=-41.4,42.8,-27,7 -2,88.2,42.4,70.4 0,23.6,5.2,15.4;3iv3f:contact=-41.4,42.8,-39,39 -2,88.2,0.4,38.8 0,23.6,8,12.6;4w1e5:contact=-41.4,42.8,-41.4,41.4 -2,88.2,40.6,88.2 0,23.6,21.6,23.6;a5uiv:contact=-41.4,42.8,-29,9 -2,88.2,79.5,85.5 0,23.6,8.1,12.6;bpv4o:contact=-41.4,42.8,-17.4,32.6 -2,88.2,2.6,36.6 0,23.6,10.2,20.2;i603r:contact=-41.4,42.8,9.5,30.5 -2,88.2,46.8,68.8 0,23.6,2.2,20;ia7ze:contact=-41.4,42.8,-15.8,-9.8,-10.2,-4.2 -2,88.2,77.8,77.8,88.2,88.2 0,23.6,5.2,5.2,10.8,10.8;nk2mj:contact=-41.4,42.8,-41,41.2 -2,88.2,0.4,38.8 0,23.6,9.6,23.6;rvjac:contact=-41.4,42.8,-36.6,-19.4 -2,88.2,1.4,30.4 0,23.6,16,20.8;case.room %3D%3D 45 mm @ case.room:mm1:45 @ case.room %3D 45=true;#=wjmdb7",
+  "strength": "formed=",
+  "answer": "source=d4e61sy2166136261;axis=z;solid=3891810450;strength=459895487;up=[0,0,1];asked=1595085144;seconds=39",
+  "edges": "12daaml=x -9~-1 -11.5~11 middle min0:-7.25 max0:-2.75,y 15.6~23.6 7.6~31.6 middle min0:17.35 max0:21.85|wall_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,4] 0t7z-m3x4-279-qhd0-@0jqb;b1y8o3=x 23~31 13~35.5 middle min0:24.75 max0:29.25,y 15.6~23.6 7.6~31.6 middle min0:17.35 max0:21.85|wall_screws hole [0,0,-1] from [24.75,17.35,0] to [29.25,21.85,4] 0t7z-s0yb-279-zc4n-@ep7g"
+ },
+ "partBox": [
+  [-41.4,-2,0],
+  [42.8,88.2,23.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Wall screw 1",
+   "faces": [
+    "pack_pad flat [0,0,1] from [-11.5,7.6,4] to [11,31.6,4] 0t7z-m3x4-97-ejug-@fp21"
+   ],
+   "between": {
+    "x": ["-9 mm","-1 mm"],
+    "y": ["15.6 mm","23.6 mm"]
+   }
+  },
+  {
+   "name": "Wall screw 2",
+   "faces": [
+    "pack_pad flat [0,0,1] from [13,7.6,4] to [35.5,31.6,4] 0t7z-s0yb-97-3583-@fp21"
+   ],
+   "between": {
+    "x": ["23 mm","31 mm"],
+    "y": ["15.6 mm","23.6 mm"]
+   }
+  },
+  {
+   "name": "End screw 1",
+   "faces": [
+    "end_screws hole [0,0,1] from [-37.8,69.2,0] to [-33.8,73.2,2.8] 0t7z-m3x4-220-gq3m-@s24e"
+   ]
+  },
+  {
+   "name": "End screw 2",
+   "faces": [
+    "end_screws hole [0,0,1] from [33.8,69.2,0] to [37.8,73.2,2.8] 0t7z-s0yb-220-73nj-@7x6d"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on lid",
+   "faces": [
+    "lid_pilots hole [0,0,-1] from [-37.25,81.95,12.6] to [-35.15,84.05,21.6] 0t7z-bkrc-314-h4ab-7oz5-@phe2",
+    "lid_pilots hole [0,0,-1] from [35.15,81.95,12.6] to [37.25,84.05,21.6] 0t7z-seke-314-soms-l48w-@i0f5"
+   ],
+   "force": [0,0,"20 N"]
+  }
+ ]
+}
