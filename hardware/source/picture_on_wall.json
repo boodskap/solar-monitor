@@ -1,0 +1,231 @@
+{
+ "model": "model_on_wall.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "amber",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "clamp_board": "board",
+  "cable_bar": "white",
+  "plugs": "white",
+  "meter_head": "dark",
+  "meter_cap": "dark",
+  "clamp": "#2c5fa3"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 90
+  },
+  "hide": [
+   "clamp"
+  ],
+  "cut": [
+   "lid",
+   "pack"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -18,
+   "remove": "+"
+  },
+  "view": [
+   0.25,
+   -1,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     226,
+     175,
+     8
+    ],
+    "at": [
+     52,
+     45,
+     -4
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "meter",
+    "box": [
+     80,
+     120,
+     50
+    ],
+    "at": [
+     112,
+     42,
+     25
+    ],
+    "look": "cream",
+    "round": 4
+   },
+   {
+    "name": "display",
+    "box": [
+     54,
+     24,
+     1.5
+    ],
+    "at": [
+     112,
+     78,
+     50.4
+    ],
+    "look": "#9fb08c"
+   },
+   {
+    "name": "kwh_light",
+    "cylinder": [
+     2.5,
+     1
+    ],
+    "at": [
+     98,
+     26,
+     50.2
+    ],
+    "look": "red"
+   },
+   {
+    "name": "wire_in",
+    "cylinder": [
+     7,
+     26
+    ],
+    "axis": "y",
+    "at": [
+     97,
+     -29,
+     20
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "wire_out",
+    "cylinder": [
+     7,
+     26
+    ],
+    "axis": "y",
+    "at": [
+     127,
+     -29,
+     20
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "cable",
+    "cylinder": [
+     2,
+     17
+    ],
+    "axis": "y",
+    "at": [
+     -1,
+     94,
+     8
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_2",
+    "cylinder": [
+     2,
+     64
+    ],
+    "axis": "x",
+    "at": [
+     29,
+     102,
+     8
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_3",
+    "cylinder": [
+     2,
+     80
+    ],
+    "axis": "y",
+    "at": [
+     60,
+     64,
+     8
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_4",
+    "cylinder": [
+     2,
+     57
+    ],
+    "axis": "z",
+    "at": [
+     60,
+     26,
+     34.5
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_5",
+    "cylinder": [
+     2,
+     30
+    ],
+    "axis": "x",
+    "at": [
+     74,
+     26,
+     61
+    ],
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "cell": [
+    "LiPo battery",
+    "about a year per charge"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out, charges by USB-C"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings"
+   ],
+   "clamp_board": [
+    "Perforated board",
+    "joins the cables"
+   ],
+   "meter_head": [
+    "Light sensor",
+    "over the kWh light"
+   ],
+   "meter": [
+    "Solar meter",
+    "counts only the solar output"
+   ],
+   "cable": [
+    "Sensor cable",
+    "touches no mains wire"
+   ],
+   "lid": [
+    "Lid",
+    "closed in use"
+   ]
+  }
+ }
+}

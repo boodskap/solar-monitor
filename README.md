@@ -25,7 +25,17 @@ It has no solar panel of its own, although it is about solar. Meters and distrib
 
 ## Contents
 
-[Where it goes](#where-it-goes) · [Safety](#safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Where it goes](#where-it-goes) · [Safety](#safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the solar monitor on the wall beside a solar meter, with its light sensor on the meter's window](docs/images/cutaway.png)
+
+This is way A, the light sensor. With clamps, their cables use the other three holes.
+
+![Exploded view of the solar monitor with every printed part and the main bought parts named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
 
 ## Where it goes
 

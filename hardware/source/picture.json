@@ -1,0 +1,113 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "amber",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "clamp_board": "board",
+  "cable_bar": "white",
+  "plugs": "white",
+  "meter_head": "dark",
+  "meter_cap": "dark",
+  "clamp": "#2c5fa3"
+ },
+ "exploded": {
+  "view": [
+   0.55,
+   -1,
+   0.75
+  ],
+  "rows": [
+   "lid",
+   [
+    "pack",
+    "clamp"
+   ],
+   [
+    "charger",
+    "cell",
+    "meter_cap"
+   ],
+   [
+    "cover",
+    "meter_head"
+   ],
+   [
+    "radio",
+    "clamp_board",
+    "cable_bar",
+    "plugs"
+   ],
+   "case"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "charger": [
+    "TP4056 charger",
+    "USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "clamp_board": [
+    "Perforated board",
+    "screw terminals, ADS1115"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "cable_bar": [
+    "Cable bar",
+    "printed, holds the cables",
+    "l"
+   ],
+   "plugs": [
+    "Hole plugs",
+    "for unused cable holes",
+    "r"
+   ],
+   "case": [
+    "Case",
+    "printed, goes on the wall"
+   ],
+   "meter_cap": [
+    "Cap",
+    "printed"
+   ],
+   "meter_head": [
+    "Light sensor head",
+    "holds the TEPT5700"
+   ],
+   "clamp": [
+    "Clamp SCT-013",
+    "the other way to measure"
+   ]
+  },
+  "shift": {
+   "plugs": [
+    42,
+    -4,
+    0
+   ]
+  }
+ }
+}
