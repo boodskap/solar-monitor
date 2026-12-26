@@ -13,8 +13,10 @@ A small battery monitor that shows what your rooftop solar panels make: the powe
 > [!CAUTION]
 > **Mains voltage and solar panels can kill.** The panels' DC wires stay live in daylight, even with every switch off. This monitor never goes near them. A clamp goes inside the AC distribution box, so have a licensed electrician fit it. Read [Safety](#safety) first. The light sensor needs none of this and is useful by itself.
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take further. See [To make this a product](#to-make-this-a-product). The program compiles and its arithmetic is tested on a computer, but nothing has been printed, wired or run on real boards, a real meter or a real inverter yet. Have someone qualified check the design before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What it does
 
