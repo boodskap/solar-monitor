@@ -94,7 +94,7 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Part | Number | About ₹ |
 |---|---|---|
 | Seeed XIAO nRF52840 with Wio-SX1262 radio, kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)). Check that its antenna is for 865 to 868 MHz | 1 | 1,519 |
-| LiPo cell 103450, 3.7 V 1800 mAh, **with protection** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, **with protection board, at most 50.5 mm long over everything** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | TP4056 charger board with USB-C and protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 1 | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 pair | 149 |
 | Resistor 220 kΩ and capacitor 47 nF. Fit these even without a light sensor | 2 | 10 est. |
@@ -104,6 +104,8 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Foam tape, black double-sided tape, wire, heat-shrink, 2 cable ties | | 30 est. |
 | PETG filament | 80 g | 80 est. |
 | **Together** | | **2,275** |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 **A: for the light sensor, add**
 
