@@ -222,10 +222,11 @@ The program loads from the Arduino IDE over USB-C, on the table, before any clam
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/solar_monitor/config.h) to the ones in your receiver. The key in this repository is public, so do not use it, and do not publish yours.
-4. Set `CLAMP_AMPS` there: `{30, 0, 0}` for one clamp of 30 A, `{30, 30, 30}` for three, and `{0, 0, 0}` for the light sensor alone.
-5. Open `firmware/solar_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
-6. **Clamps alone:** open the Serial Monitor with line ending "New Line" and type `set pulses_per_kwh 0`. Otherwise it waits for flashes and shows 0.
+3. Set `CLAMP_AMPS` in [`config.h`](firmware/solar_monitor/config.h): `{30, 0, 0}` for one clamp of 30 A, `{30, 30, 30}` for three, and `{0, 0, 0}` for the light sensor alone.
+4. Open `firmware/solar_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+5. **Clamps alone:** open the Serial Monitor with line ending "New Line" and type `set pulses_per_kwh 0`. Otherwise it waits for flashes and shows 0.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 The receiver must run a program of 25 December 2026 or later. An older one shows energy today as `value_70`.
 
