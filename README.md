@@ -4,6 +4,10 @@ A small battery monitor that shows what your rooftop solar panels make: the powe
 
 ![Solar monitor with its snap-out battery pack, a clamp and the meter's light sensor](docs/images/solar_monitor.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 *The housing is 84 × 90 × 24 mm. The blue clamp is a bought part.*
 
 > [!CAUTION]
@@ -179,9 +183,7 @@ Use shielded two-core cable for the light sensor, up to about 2 m, with the shie
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#solar-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
